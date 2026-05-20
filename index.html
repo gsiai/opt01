@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversiones Inpelka C.A. | Más que Construcciones Soluciones</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --rojo: #FF0000;
+            --naranja: #FF6B00;
+            --verde: #4CAF50;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F5F5;
+            --gris: #757575;
+            --negro: #212121;
+            --gradient: linear-gradient(135deg, #FF0000 0%, #FF6B00 50%, #4CAF50 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--negro);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVEGACIÓN CON ONDA SINUSOIDAL ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-wave-wrapper {
+            position: relative;
+            background: var(--blanco);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        /* SVG Onda Sinusoidal Decorativa */
+        .nav-wave-svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .wave-path-1 {
+            fill: var(--naranja);
+            opacity: 0.25;
+            animation: waveMove1 12s ease-in-out infinite alternate;
+        }
+
+        .wave-path-2 {
+            fill: var(--verde);
+            opacity: 0.18;
+            animation: waveMove2 10s ease-in-out infinite alternate;
+        }
+
+        .wave-path-3 {
+            fill: var(--naranja);
+            opacity: 0.12;
+            animation: waveMove3 14s ease-in-out infinite alternate;
+        }
+
+        .wave-path-4 {
+            fill: var(--verde);
+            opacity: 0.08;
+            animation: waveMove1 16s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes waveMove1 {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-30px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes waveMove2 {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(25px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes waveMove3 {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-20px); }
+            100% { transform: translateX(0); }
+        }
+
+        .nav-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img { height: 65px; object-fit: contain; }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--negro);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover { color: var(--naranja); }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--naranja), var(--verde));
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-menu a:hover::after { width: 100%; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--naranja);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px,-6px); }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 75px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,0,0,0.85), rgba(76,175,80,0.85));
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1508514177221-188b1cf2f26f?w=1920') center/cover;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        section { padding: 4rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--rojo);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--verde);
+            font-style: italic;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ===== NOSOTROS ===== */
+        .nosotros { background: linear-gradient(135deg, white, #f0f0f0); }
+
+        .nosotros-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nosotros-text p {
+            line-height: 1.9;
+            color: #424242;
+            margin-bottom: 1rem;
+        }
+
+        .nosotros-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .nosotros-img img { width: 100%; display: block; }
+
+        .vm-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vm-card {
+            padding: 2.5rem;
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .vm-card.vision { background: linear-gradient(135deg, var(--rojo), #FF4444); }
+        .vm-card.mision { background: linear-gradient(135deg, var(--verde), #388E3C); }
+
+        .vm-card i { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.9; }
+        .vm-card h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .vm-card p { line-height: 1.8; font-size: 0.95rem; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-bottom: 4px solid var(--rojo);
+        }
+
+        .stat-box .num {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--rojo);
+        }
+
+        .stat-box .label { color: var(--gris); font-size: 0.9rem; }
+
+        /* ===== SERVICIOS DROPDOWN ===== */
+        .servicios { background: white; }
+
+        .servicios-dropdown-list { max-width: 900px; margin: 0 auto; }
+
+        .servicio-dropdown {
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            transition: box-shadow 0.3s;
+        }
+
+        .servicio-dropdown:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+
+        .servicio-dropdown-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            background: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            user-select: none;
+        }
+
+        .servicio-dropdown-header:hover { background: #fff5f5; }
+
+        .servicio-dropdown.active .servicio-dropdown-header {
+            background: linear-gradient(135deg, rgba(255,0,0,0.05), rgba(76,175,80,0.05));
+        }
+
+        .servicio-num {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .servicio-dropdown-title {
+            flex: 1;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--negro);
+        }
+
+        .servicio-dropdown-arrow {
+            font-size: 1.2rem;
+            color: var(--rojo);
+            transition: transform 0.4s ease;
+        }
+
+        .servicio-dropdown.active .servicio-dropdown-arrow { transform: rotate(180deg); }
+
+        .servicio-dropdown-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .servicio-dropdown.active .servicio-dropdown-body { max-height: 800px; }
+
+        .servicio-dropdown-content {
+            padding: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+            background: #fafafa;
+        }
+
+        .servicio-dropdown-content p {
+            color: var(--gris);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .servicio-dropdown-content .service-label {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .servicio-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .servicio-gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            aspect-ratio: 4/3;
+        }
+
+        .servicio-gallery-item:hover { transform: scale(1.05); }
+
+        .servicio-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .servicio-gallery-item .zoom-icon {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--rojo);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .servicio-gallery-item:hover .zoom-icon { opacity: 1; }
+
+        /* ===== MODAL IMAGEN ===== */
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .image-modal.show { display: flex; }
+
+        .image-modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+        }
+
+        .image-modal-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            width: 45px;
+            height: 45px;
+            background: var(--rojo);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .image-modal-close:hover { transform: rotate(90deg); }
+
+        .image-modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255,0,0,0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .image-modal-nav:hover { background: rgba(255,0,0,1); }
+        .image-modal-nav.prev { left: -70px; }
+        .image-modal-nav.next { right: -70px; }
+
+        .image-modal-counter {
+            text-align: center;
+            color: white;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== PROYECTOS SLIDER ===== */
+        .proyectos { background: linear-gradient(135deg, #f5f5f5, white); }
+
+        .slider-container {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            background: var(--blanco);
+        }
+
+        .slides-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeSlide 0.8s ease;
+        }
+
+        .slide.active { display: block; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: scale(1.02); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .slide-image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .slide-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .slide:hover .slide-image-container img { transform: scale(1.03); }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 3rem;
+        }
+
+        .slide-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--rojo);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: fit-content;
+            margin-bottom: 1rem;
+        }
+
+        .slide-title {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .slide-description {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+        }
+
+        .slide-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--blanco);
+            color: var(--rojo);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            width: fit-content;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-cta:hover {
+            background: var(--rojo);
+            color: var(--blanco);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255,0,0,0.4);
+        }
+
+        .slide-cta i { transition: transform 0.3s; }
+        .slide-cta:hover i { transform: translateX(5px); }
+
+        .slider-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 1.5rem;
+            background: var(--blanco);
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .slider-dot.active {
+            background: var(--rojo);
+            transform: scale(1.3);
+            box-shadow: 0 0 0 4px rgba(255,0,0,0.2);
+        }
+
+        .slider-dot:hover {
+            background: var(--naranja);
+            transform: scale(1.2);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--negro);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .slider-arrow:hover {
+            background: var(--rojo);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-arrow.prev { left: 20px; }
+        .slider-arrow.next { right: 20px; }
+
+        /* ===== MODAL PROYECTO ===== */
+        .project-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 3000;
+            overflow-y: auto;
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        .project-modal.show { display: block; }
+
+        @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-wrapper {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: var(--blanco);
+            border-radius: 24px;
+            overflow: hidden;
+            animation: modalSlideUp 0.5s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .modal-main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .modal-nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 55px;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--negro);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-nav-arrow:hover {
+            background: var(--rojo);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .modal-nav-arrow.left { left: 20px; }
+        .modal-nav-arrow.right { right: 20px; }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--rojo);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-close:hover {
+            background: var(--verde);
+            transform: rotate(90deg);
+        }
+
+        .modal-image-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .modal-thumbnails {
+            display: flex;
+            gap: 10px;
+            padding: 1rem 2rem;
+            background: var(--gris-claro);
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
+
+        .modal-thumbnails::-webkit-scrollbar { height: 4px; }
+        .modal-thumbnails::-webkit-scrollbar-thumb { background: var(--rojo); border-radius: 2px; }
+
+        .modal-thumb {
+            width: 100px;
+            height: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .modal-thumb.active {
+            border-color: var(--rojo);
+            opacity: 1;
+            box-shadow: 0 0 0 3px rgba(255,0,0,0.3);
+        }
+
+        .modal-thumb:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .modal-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-content { padding: 2.5rem; }
+
+        .modal-project-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--rojo), var(--naranja));
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-project-title {
+            font-size: 2rem;
+            color: var(--negro);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .modal-project-subtitle {
+            font-size: 1.2rem;
+            color: var(--verde);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .modal-project-description {
+            color: var(--gris);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: var(--gris-claro);
+            border-radius: 12px;
+            border-left: 4px solid var(--rojo);
+        }
+
+        .modal-feature i { color: var(--verde); font-size: 1.2rem; }
+        .modal-feature span { font-weight: 600; font-size: 0.9rem; }
+
+        /* ===== PORTAFOLIO ===== */
+        .portafolio { background: white; }
+
+        .portafolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .portafolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 300px;
+        }
+
+        .portafolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portafolio-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(255,0,0,0.95), transparent);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        /* ===== PROVEEDORES ===== */
+        .proveedores {
+            background: linear-gradient(135deg, var(--verde), #2E7D32);
+            color: white;
+            position: relative;
+        }
+
+        .proveedores .section-title { color: white; }
+        .proveedores .section-title::after { background: var(--rojo); }
+
+        .proveedores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .proveedor-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .proveedor-card:hover { transform: translateY(-8px); }
+        .proveedor-card h3 { color: var(--rojo); margin: 1rem 0 0.5rem; }
+        .proveedor-card p { color: var(--gris); font-size: 0.9rem; }
+
+        .proveedor-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .proveedor-icon i { font-size: 2.5rem; color: var(--naranja); }
+
+        /* ===== CONTACTO ===== */
+        .contacto {
+            background: linear-gradient(135deg, white, #f5f5f5, white);
+            position: relative;
+        }
+
+        .contacto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contacto-info { display: flex; flex-direction: column; gap: 1.2rem; }
+
+        .contacto-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--rojo);
+            transition: all 0.3s;
+        }
+
+        .contacto-item:hover {
+            transform: translateX(8px);
+            border-left-color: var(--verde);
+        }
+
+        .contacto-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contacto-text h3 { color: var(--rojo); font-size: 1rem; margin-bottom: 0.3rem; }
+        .contacto-text p, .contacto-text a { color: var(--gris); text-decoration: none; }
+        .contacto-text a:hover { color: var(--verde); }
+
+        .contacto-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .form-group { margin-bottom: 1.2rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--rojo);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--verde);
+        }
+
+        .form-group textarea { min-height: 100px; resize: vertical; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-submit:hover { transform: translateY(-2px); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--rojo);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #BDBDBD;
+            text-decoration: none;
+            line-height: 2;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover { color: var(--verde); }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--naranja), var(--verde));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover { transform: translateY(-5px) rotate(360deg); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #9E9E9E;
+            font-size: 0.85rem;
+        }
+
+        /* ===== ANIMACIONES ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                padding: 2rem 0;
+                transition: left 0.3s;
+            }
+            .nav-menu.active { left: 0; }
+            .hamburger { display: flex; }
+
+            .hero h1 { font-size: 2.5rem; }
+
+            .nosotros-grid,
+            .contacto-grid { grid-template-columns: 1fr; }
+
+            .vm-cards { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .proyectos-grid { grid-template-columns: 1fr; }
+
+            .image-modal-nav.prev { left: 10px; }
+            .image-modal-nav.next { right: 10px; }
+
+            .slide-image-container { height: 400px; }
+            .slide-title { font-size: 1.6rem; }
+            .slide-overlay { padding: 2rem; }
+
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            .slider-arrow.prev { left: 10px; }
+            .slider-arrow.next { right: 10px; }
+
+            .modal-header { height: 300px; }
+            .modal-wrapper { margin: 1rem; }
+            .modal-nav-arrow { width: 40px; height: 40px; font-size: 1rem; }
+            .modal-nav-arrow.left { left: 10px; }
+            .modal-nav-arrow.right { right: 10px; }
+            .modal-project-title { font-size: 1.5rem; }
+            .modal-content { padding: 1.5rem; }
+
+            .nav-wave-svg { height: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            section { padding: 3rem 1rem; }
+            .servicio-gallery { grid-template-columns: 1fr 1fr; }
+            .slide-image-container { height: 300px; }
+            .slide-title { font-size: 1.3rem; }
+            .slide-description { font-size: 0.9rem; }
+            .slide-cta { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+            .modal-header { height: 220px; }
+            .modal-thumb { width: 70px; height: 50px; }
+            .modal-features { grid-template-columns: 1fr; }
+            .nav-wave-svg { height: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN CON ONDA SINUSOIDAL -->
+    <nav>
+        <div class="nav-wave-wrapper">
+            <!-- SVG Onda Sinusoidal con colores Naranja, Verde y Blanco -->
+            <svg class="nav-wave-svg" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Onda 1 - Naranja -->
+                <path class="wave-path-1" d="M0,20 Q90,35 180,20 T360,20 T540,20 T720,20 T900,20 T1080,20 T1260,20 T1440,20 V40 H0 Z" />
+                <!-- Onda 2 - Verde -->
+                <path class="wave-path-2" d="M0,25 Q90,10 180,25 T360,25 T540,25 T720,25 T900,25 T1080,25 T1260,25 T1440,25 V40 H0 Z" />
+                <!-- Onda 3 - Naranja clara -->
+                <path class="wave-path-3" d="M0,15 Q90,30 180,15 T360,15 T540,15 T720,15 T900,15 T1080,15 T1260,15 T1440,15 V40 H0 Z" />
+                <!-- Onda 4 - Verde clara -->
+                <path class="wave-path-4" d="M0,22 Q90,8 180,22 T360,22 T540,22 T720,22 T900,22 T1080,22 T1260,22 T1440,22 V40 H0 Z" />
+            </svg>
+
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="img/Logo_InvInp.png" alt="Inversiones Inpelka C.A.">
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#portafolio">Portafolio</a></li>
+                    <li><a href="#proveedores">Proveedores</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>INPELKA</h1>
+            <p class="tagline">MÁS QUE CONSTRUCCIONES SOLUCIONES</p>
+            <p class="hero-desc">
+                Empresa líder en desarrollo de infraestructura, energía renovable y construcción sostenible.
+                Transformamos visiones en realidades con tecnología de punta.
+            </p>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+        <div class="container">
+            <h2 class="section-title">Nosotros</h2>
+            <div class="nosotros-grid">
+                <div class="nosotros-text fade-up">
+                    <p>En <strong>Inversiones Inpelka C.A.</strong> fundada en <strong>2002</strong>, nos especializamos en la ejecución de obras de ingeniería civil para los sectores público y privado.</p>
+                    <p>Nuestra experiencia abarca obras hidráulicas, eléctricas, viales, edificaciones, energía solar, proyectos, maquinaria, avalúos y la instalación de equipos de seguridad electrónicos con tecnología de vanguardia.</p>
+                </div>
+                <div class="nosotros-img fade-up">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=700" alt="Equipo Inpelka">
+                </div>
+            </div>
+            <div class="vm-cards">
+                <div class="vm-card vision fade-up">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visión</h3>
+                    <p>Ofrecer servicios de calidad y eficiencia en construcción, ingeniería, arquitectura, instalaciones y mantenimiento. Optimizamos recursos para reducir costos sin sacrificar excelencia.</p>
+                </div>
+                <div class="vm-card mision fade-up">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Misión</h3>
+                    <p>Ser la empresa constructora líder a nivel regional y nacional, destacándonos por responsabilidad, eficiencia y calidad. Fomentamos un equipo motivado e innovador.</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-box fade-up"><div class="num">23+</div><div class="label">Años de Experiencia</div></div>
+                <div class="stat-box fade-up"><div class="num">200+</div><div class="label">Proyectos</div></div>
+                <div class="stat-box fade-up"><div class="num">80+</div><div class="label">Clientes</div></div>
+                <div class="stat-box fade-up"><div class="num">15+</div><div class="label">Alianzas</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="servicios" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-subtitle">Infraestructura que transforma</p>
+
+            <div class="servicios-dropdown-list">
+                <!-- Servicio 1 -->
+                <div class="servicio-dropdown fade-up">
+                    <div class="servicio-dropdown-header" onclick="toggleDropdown(this)">
+                        <div class="servicio-num">01</div>
+                        <div class="servicio-dropdown-title">Construcción de Obras Civiles Integrales</div>
+                        <div class="servicio-dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="servicio-dropdown-body">
+                        <div class="servicio-dropdown-content">
+                            <span class="service-label">INFRAESTRUCTURA</span>
+                            <p>Desarrollo de proyectos de infraestructura hidráulica, eléctrica, vial y de edificaciones, con enfoque en sostenibilidad y eficiencia.</p>
+                            <div class="servicio-gallery">
+                                <div class="servicio-gallery-item" onclick="openImageModal('obras-civiles', 0)">
+                                    <img src="img/obras-civiles-1.jpg" alt="Obras civiles" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400'">
+                                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="servicio-dropdown fade-up">
+                    <div class="servicio-dropdown-header" onclick="toggleDropdown(this)">
+                        <div class="servicio-num">02</div>
+                        <div class="servicio-dropdown-title">Proyectos de Infraestructura Hidráulica</div>
+                        <div class="servicio-dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="servicio-dropdown-body">
+                        <div class="servicio-dropdown-content">
+                            <span class="service-label">HIDRÁULICA</span>
+                            <p>Soluciones integrales desde sistemas de abastecimiento y distribución de agua hasta obras de drenaje y tratamiento.</p>
+                            <div class="servicio-gallery">
+                                <div class="servicio-gallery-item" onclick="openImageModal('hidraulica', 0)">
+                                    <img src="img/ServiciosConstObrasCiviles_ProyInfraHidrulica00.png" alt="Hidráulica" onerror="this.src='https://images.unsplash.com/photo-1590644365607-1c5a0e1e030a?w=400'">
+                                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="servicio-dropdown fade-up">
+                    <div class="servicio-dropdown-header" onclick="toggleDropdown(this)">
+                        <div class="servicio-num">03</div>
+                        <div class="servicio-dropdown-title">Energía Solar Fotovoltaica</div>
+                        <div class="servicio-dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="servicio-dropdown-body">
+                        <div class="servicio-dropdown-content">
+                            <span class="service-label">ENERGÍA RENOVABLE</span>
+                            <p>Instalación de sistemas solares para residencias, comercios e industrias con tecnología de última generación.</p>
+                            <div class="servicio-gallery">
+                                <div class="servicio-gallery-item" onclick="openImageModal('solar', 0)">
+                                    <img src="img/solar-1.jpg" alt="Solar" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400'">
+                                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                                </div>
+                                <div class="servicio-gallery-item" onclick="openImageModal('solar', 1)">
+                                    <img src="img/solar-2.jpg" alt="Solar" onerror="this.src='https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=400'">
+                                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="servicio-dropdown fade-up">
+                    <div class="servicio-dropdown-header" onclick="toggleDropdown(this)">
+                        <div class="servicio-num">04</div>
+                        <div class="servicio-dropdown-title">Maquinaria Pesada</div>
+                        <div class="servicio-dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="servicio-dropdown-body">
+                        <div class="servicio-dropdown-content">
+                            <span class="service-label">EQUIPAMIENTO</span>
+                            <p>Flota de maquinaria pesada de alta capacidad para movimiento de tierra, excavación, pavimentación y construcción.</p>
+                            <div class="servicio-gallery">
+                                <div class="servicio-gallery-item" onclick="openImageModal('maquinaria', 0)">
+                                    <img src="img/BulldozerSinoway.png" alt="Maquinaria" onerror="this.src='https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=400'">
+                                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="servicio-dropdown fade-up">
+                    <div class="servicio-dropdown-header" onclick="toggleDropdown(this)">
+                        <div class="servicio-num">05</div>
+                        <div class="servicio-dropdown-title">Desarrollo de Software y Sistemas Informáticos</div>
+                        <div class="servicio-dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="servicio-dropdown-body">
+                        <div class="servicio-dropdown-content">
+                            <span class="service-label">TECNOLOGÍA</span>
+                            <p>Diseñamos y desarrollamos software y sistemas informáticos personalizados para potenciar tu negocio.</p>
+                            <div class="servicio-gallery">
+                                <div class="servicio-gallery-item" onclick="openImageModal('software', 0)">
+                                    <img src="img/software-1.jpg" alt="Software" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400'">
+                                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 6 -->
+                <div class="servicio-dropdown fade-up">
+                    <div class="servicio-dropdown-header" onclick="toggleDropdown(this)">
+                        <div class="servicio-num">06</div>
+                        <div class="servicio-dropdown-title">Equipos de Seguridad Electrónica</div>
+                        <div class="servicio-dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="servicio-dropdown-body">
+                        <div class="servicio-dropdown-content">
+                            <span class="service-label">SEGURIDAD</span>
+                            <p>Instalación de equipos de videovigilancia y control de acceso con tecnología de vanguardia.</p>
+                            <div class="servicio-gallery">
+                                <div class="servicio-gallery-item" onclick="openImageModal('seguridad', 0)">
+                                    <img src="img/seguridad-1.jpg" alt="Seguridad" onerror="this.src='https://images.unsplash.com/photo-1558002038-1055907df827?w=400'">
+                                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL IMAGEN -->
+    <div class="image-modal" id="imageModal">
+        <div class="image-modal-content">
+            <button class="image-modal-close" onclick="closeImageModal()">&times;</button>
+            <button class="image-modal-nav prev" onclick="navigateImage(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="image-modal-nav next" onclick="navigateImage(1)"><i class="fas fa-chevron-right"></i></button>
+            <img id="modalImage" src="" alt="Imagen del servicio">
+            <div class="image-modal-counter" id="modalCounter"></div>
+        </div>
+    </div>
+
+    <!-- PROYECTOS -->
+    <section class="proyectos" id="proyectos">
+        <div class="container">
+            <h2 class="section-title">Proyectos</h2>
+            <p class="section-subtitle">Desliza para ver más</p>
+
+            <div class="slider-container">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="slides-wrapper" id="slidesWrapper"></div>
+
+                <button class="slider-arrow prev" onclick="changeSlide(-1)" aria-label="Anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-arrow next" onclick="changeSlide(1)" aria-label="Siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="slider-indicators" id="sliderIndicators"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL PROYECTO -->
+    <div class="project-modal" id="projectModal">
+        <div class="modal-wrapper">
+            <div class="modal-header">
+                <img class="modal-main-image" id="modalMainImage" src="" alt="Proyecto">
+                <button class="modal-nav-arrow left" onclick="navigateModalImage(-1)" aria-label="Anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="modal-nav-arrow right" onclick="navigateModalImage(1)" aria-label="Siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="modal-close" onclick="closeProjectModal()" aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-image-counter" id="modalImageCounter">1 / 5</div>
+            </div>
+            <div class="modal-thumbnails" id="modalThumbnails"></div>
+            <div class="modal-content">
+                <span class="modal-project-badge" id="modalBadge">
+                    <i class="fas fa-solar-panel"></i> Energía Solar
+                </span>
+                <h2 class="modal-project-title" id="modalTitle">Título del Proyecto</h2>
+                <p class="modal-project-subtitle" id="modalSubtitle">Subtítulo</p>
+                <p class="modal-project-description" id="modalDescription">Descripción...</p>
+                <div class="modal-features" id="modalFeatures"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTAFOLIO -->
+    <section class="portafolio" id="portafolio">
+        <div class="container">
+            <h2 class="section-title">Portafolio</h2>
+            <div class="portafolio-grid">
+                <div class="portafolio-item fade-up">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600" alt="Hoteles">
+                    <div class="portafolio-info"><h3><i class="fas fa-hotel"></i> Hoteles</h3><p>Complejos turísticos</p></div>
+                </div>
+                <div class="portafolio-item fade-up">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="Colegios">
+                    <div class="portafolio-info"><h3><i class="fas fa-school"></i> Colegios</h3><p>Instituciones educativas</p></div>
+                </div>
+                <div class="portafolio-item fade-up">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600" alt="Salud">
+                    <div class="portafolio-info"><h3><i class="fas fa-hospital"></i> Centros de Salud</h3><p>Hospitales y clínicas</p></div>
+                </div>
+                <div class="portafolio-item fade-up">
+                    <img src="img/InfraVial03.png" alt="Vial">
+                    <div class="portafolio-info"><h3><i class="fas fa-road"></i> Infraestructura Vial</h3><p>Carreteras y vías</p></div>
+                </div>
+                <div class="portafolio-item fade-up">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600" alt="Solar">
+                    <div class="portafolio-info"><h3><i class="fas fa-solar-panel"></i> Sistemas Fotovoltaicos</h3><p>Energía solar</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROVEEDORES -->
+    <section class="proveedores" id="proveedores">
+        <div class="container">
+            <h2 class="section-title">Empresas Aliadas</h2>
+            <div class="proveedores-grid">
+                <div class="proveedor-card fade-up">
+                    <div class="proveedor-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Eco Home Holding</h3>
+                    <p>Construcciones sostenibles</p>
+                </div>
+                <div class="proveedor-card fade-up">
+                    <div class="proveedor-icon"><i class="fas fa-truck-monster"></i></div>
+                    <h3>META</h3>
+                    <p>Maquinaria pesada</p>
+                </div>
+                <div class="proveedor-card fade-up">
+                    <div class="proveedor-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>La Lámpara</h3>
+                    <p>Ciudad Ecológica</p>
+                </div>
+                <div class="proveedor-card fade-up">
+                    <div class="proveedor-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Sol Energy</h3>
+                    <p>Energía solar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <div class="contacto-item fade-up">
+                        <div class="contacto-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contacto-text"><h3>Teléfonos</h3><p><a href="tel:02763431155">0276-343.11.55</a> / <a href="tel:04247329980">0424-732.99.80</a></p></div>
+                    </div>
+                    <div class="contacto-item fade-up">
+                        <div class="contacto-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contacto-text"><h3>Correo</h3><p><a href="mailto:Inpelka2020@gmail.com">Inpelka2020@gmail.com</a></p></div>
+                    </div>
+                    <div class="contacto-item fade-up">
+                        <div class="contacto-icon"><i class="fab fa-instagram"></i></div>
+                        <div class="contacto-text"><h3>Instagram</h3><p><a href="https://instagram.com/Inversiones_Inpelka" target="_blank">@Inversiones_Inpelka</a></p></div>
+                    </div>
+                    <div class="contacto-item fade-up">
+                        <div class="contacto-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contacto-text"><h3>Dirección</h3><p>Av Libertador, Unicentro Leomar, piso 2, of. 5, San Cristóbal, Táchira</p></div>
+                    </div>
+                    <div class="contacto-item fade-up">
+                        <div class="contacto-icon"><i class="fas fa-file-invoice"></i></div>
+                        <div class="contacto-text"><h3>Fiscal</h3><p><strong>RIF:</strong> J-30939542-4 | <strong>NIT:</strong> 0253088249</p></div>
+                    </div>
+                </div>
+                <div class="contacto-form fade-up">
+                    <form id="contactForm">
+                        <div class="form-group"><label>Nombre</label><input type="text" required placeholder="Tu nombre"></div>
+                        <div class="form-group"><label>Correo</label><input type="email" required placeholder="tu@email.com"></div>
+                        <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="0424-000.00.00"></div>
+                        <div class="form-group"><label>Servicio</label>
+                            <select><option value="">Selecciona...</option>
+                                <option>Obras Civiles</option><option>Hidráulica</option><option>Energía Solar</option>
+                                <option>Maquinaria</option><option>Software</option><option>Seguridad</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Mensaje</label><textarea required placeholder="Cuéntanos..."></textarea></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>Inversiones Inpelka C.A.</h3>
+                <p>Más que construcciones, soluciones. Desde 2002.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/Inversiones_Inpelka" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://twitter.com/Inpelka" target="_blank" title="X (Twitter)">
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+                    <a href="https://facebook.com/Inpelka" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://youtube.com/Inpelka" target="_blank" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://linkedin.com/company/inpelka" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <p><a href="#servicios">Obras Civiles</a></p>
+                <p><a href="#servicios">Hidráulica</a></p>
+                <p><a href="#servicios">Energía Solar</a></p>
+                <p><a href="#servicios">Maquinaria</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <p><a href="#home">Inicio</a></p>
+                <p><a href="#nosotros">Nosotros</a></p>
+                <p><a href="#proyectos">Proyectos</a></p>
+                <p><a href="#contacto">Contacto</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Horario</h3>
+                <p>Lunes a Viernes</p>
+                <p>8:00 AM - 5:00 PM</p>
+                <p>San Cristóbal, Táchira</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Inversiones Inpelka 2026 © Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de proyectos
+        const proyectos = [
+            {
+                badge: '<i class="fas fa-solar-panel"></i> Energía Solar',
+                title: 'Instalación Solar Rooftop',
+                subtitle: 'Sistema Fotovoltaico de 15 kWp',
+                description: 'Proyecto de instalación de paneles solares fotovoltaicos en azotea de edificio comercial en San Cristóbal, Táchira.',
+                images: [
+                    { src: 'proyectos/solar-rooftop-1.jpg', fallback: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800' },
+                    { src: 'proyectos/solar-rooftop-2.jpg', fallback: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=800' },
+                    { src: 'proyectos/solar-rooftop-3.jpg', fallback: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1a?w=800' }
+                ],
+                features: [
+                    { icon: 'fa-bolt', text: '15 kWp Capacidad' },
+                    { icon: 'fa-solar-panel', text: 'Paneles Monocristalinos' },
+                    { icon: 'fa-leaf', text: 'Energía Limpia' }
+                ]
+            },
+            {
+                badge: '<i class="fas fa-users"></i> Instalación',
+                title: 'Equipo de Instalación Solar',
+                subtitle: 'Instalación Profesional',
+                description: 'Nuestro equipo técnico altamente capacitado realiza instalaciones con los más altos estándares de calidad.',
+                images: [
+                    { src: 'proyectos/solar-instalacion-2.jpg', fallback: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=800' },
+                    { src: 'proyectos/solar-instalacion-3.jpg', fallback: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800' }
+                ],
+                features: [
+                    { icon: 'fa-hard-hat', text: 'Personal Certificado' },
+                    { icon: 'fa-shield-alt', text: 'Seguridad Industrial' }
+                ]
+            },
+            {
+                badge: '<i class="fas fa-industry"></i> Industrial',
+                title: 'Pérgola Solar Industrial',
+                subtitle: 'Estructura Canopy Solar',
+                description: 'Proyecto de instalación de estructura tipo canopy solar en sede principal. Doble función: energía y protección.',
+                images: [
+                    { src: 'proyectos/solar-canopy-3.jpg', fallback: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1a?w=800' },
+                    { src: 'proyectos/solar-canopy-4.jpg', fallback: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800' }
+                ],
+                features: [
+                    { icon: 'fa-car', text: 'Protección Vehicular' },
+                    { icon: 'fa-solar-panel', text: 'Paneles Bifaciales' }
+                ]
+            },
+            {
+                badge: '<i class="fas fa-hard-hat"></i> Construcción',
+                title: 'Obra Civil Residencial',
+                subtitle: 'Cimentación y Columnas',
+                description: 'Proyecto de construcción civil con fundaciones profundas y columnas de acero estructural.',
+                images: [
+                    { src: 'proyectos/construccion-civil-4.jpg', fallback: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800' },
+                    { src: 'proyectos/construccion-civil-5.jpg', fallback: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800' }
+                ],
+                features: [
+                    { icon: 'fa-building', text: 'Columnas de Acero' },
+                    { icon: 'fa-cubes', text: 'Concreto Alta Resistencia' }
+                ]
+            }
+        ];
+
+        // Datos de imágenes de servicios
+        const serviceImages = {
+            'obras-civiles': [
+                { src: 'img/obras-civiles-1.jpg', fallback: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200' },
+                { src: 'img/obras-civiles-2.jpg', fallback: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200' }
+            ],
+            'hidraulica': [
+                { src: 'img/hidraulica-1.jpg', fallback: 'https://images.unsplash.com/photo-1590644365607-1c5a0e1e030a?w=1200' }
+            ],
+            'solar': [
+                { src: 'img/solar-1.jpg', fallback: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200' },
+                { src: 'img/solar-2.jpg', fallback: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=1200' },
+                { src: 'img/solar-3.jpg', fallback: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1a?w=1200' }
+            ],
+            'maquinaria': [
+                { src: 'img/maquinaria-1.jpg', fallback: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200' }
+            ],
+            'software': [
+                { src: 'img/software-1.jpg', fallback: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200' }
+            ],
+            'seguridad': [
+                { src: 'img/seguridad-1.jpg', fallback: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=1200' }
+            ]
+        };
+
+        let currentService = '';
+        let currentImageIndex = 0;
+
+        // ===== HAMBURGUESA =====
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== DROPDOWN SERVICIOS =====
+        function toggleDropdown(header) {
+            const dropdown = header.parentElement;
+            const isActive = dropdown.classList.contains('active');
+
+            document.querySelectorAll('.servicio-dropdown').forEach(d => d.classList.remove('active'));
+
+            if (!isActive) {
+                dropdown.classList.add('active');
+            }
+        }
+
+        // ===== MODAL IMÁGENES SERVICIO =====
+        function openImageModal(service, index) {
+            const images = serviceImages[service];
+            if (!images || !images[index]) return;
+
+            currentService = service;
+            currentImageIndex = index;
+
+            const img = images[index];
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = img.src;
+            modalImg.onerror = () => { modalImg.src = img.fallback; };
+            modalImg.alt = img.alt;
+
+            document.getElementById('modalCounter').textContent = `${index + 1} / ${images.length}`;
+            document.getElementById('imageModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function navigateImage(direction) {
+            const images = serviceImages[currentService];
+            if (!images) return;
+
+            currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
+            const img = images[currentImageIndex];
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = img.src;
+            modalImg.onerror = () => { modalImg.src = img.fallback; };
+            modalImg.alt = img.alt;
+            document.getElementById('modalCounter').textContent = `${currentImageIndex + 1} / ${images.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeImageModal();
+            if (e.key === 'ArrowLeft') navigateImage(-1);
+            if (e.key === 'ArrowRight') navigateImage(1);
+        });
+
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) closeImageModal();
+        });
+
+        // ===== SLIDER PROYECTOS =====
+        let currentSlide = 0;
+        let slideInterval = null;
+        let progressInterval = null;
+        const SLIDE_DURATION = 5000;
+        const PROGRESS_STEP = 50;
+
+        function initSlider() {
+            const wrapper = document.getElementById('slidesWrapper');
+            const indicators = document.getElementById('sliderIndicators');
+
+            proyectos.forEach((proyecto, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide' + (index === 0 ? ' active' : '');
+                slide.innerHTML = `
+                    <div class="slide-image-container">
+                        <img src="${proyecto.images[0].src}" alt="${proyecto.title}"
+                             onerror="this.src='${proyecto.images[0].fallback}'">
+                    </div>
+                    <div class="slide-overlay">
+                        <span class="slide-badge">${proyecto.badge}</span>
+                        <h2 class="slide-title">${proyecto.title}</h2>
+                        <p class="slide-description">${proyecto.description}</p>
+                        <button class="slide-cta" onclick="openProjectModal(${index})">
+                            Ver más <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                wrapper.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(index);
+                indicators.appendChild(dot);
+            });
+        }
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            const progressBar = document.getElementById('progressBar');
+
+            if (index >= slides.length) index = 0;
+            if (index < 0) index = slides.length - 1;
+
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+
+            currentSlide = index;
+            resetProgress();
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+            resetAutoSlide();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetAutoSlide();
+        }
+
+        function resetProgress() {
+            const progressBar = document.getElementById('progressBar');
+            let progress = 0;
+            
+            clearInterval(progressInterval);
+            progressBar.style.width = '0%';
+
+            progressInterval = setInterval(() => {
+                progress += (PROGRESS_STEP / SLIDE_DURATION) * 100;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) clearInterval(progressInterval);
+            }, PROGRESS_STEP);
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, SLIDE_DURATION);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        // ===== MODAL PROYECTO =====
+        let currentModalProject = 0;
+        let currentModalImage = 0;
+
+        function openProjectModal(projectIndex) {
+            const project = proyectos[projectIndex];
+            currentModalProject = projectIndex;
+            currentModalImage = 0;
+
+            const modal = document.getElementById('projectModal');
+            
+            document.getElementById('modalBadge').innerHTML = project.badge;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalSubtitle').textContent = project.subtitle;
+            document.getElementById('modalDescription').textContent = project.description;
+
+            const mainImg = document.getElementById('modalMainImage');
+            mainImg.src = project.images[0].src;
+            mainImg.onerror = () => { mainImg.src = project.images[0].fallback; };
+
+            const thumbnailsContainer = document.getElementById('modalThumbnails');
+            thumbnailsContainer.innerHTML = '';
+            
+            project.images.forEach((img, index) => {
+                const thumb = document.createElement('div');
+                thumb.className = 'modal-thumb' + (index === 0 ? ' active' : '');
+                thumb.onclick = () => selectModalImage(index);
+                
+                const thumbImg = document.createElement('img');
+                thumbImg.src = img.src;
+                thumbImg.alt = img.alt;
+                thumbImg.onerror = () => { thumbImg.src = img.fallback; };
+                
+                thumb.appendChild(thumbImg);
+                thumbnailsContainer.appendChild(thumb);
+            });
+
+            const featuresContainer = document.getElementById('modalFeatures');
+            featuresContainer.innerHTML = '';
+            
+            project.features.forEach(feature => {
+                const featureEl = document.createElement('div');
+                featureEl.className = 'modal-feature';
+                featureEl.innerHTML = `<i class="fas ${feature.icon}"></i><span>${feature.text}</span>`;
+                featuresContainer.appendChild(featureEl);
+            });
+
+            updateModalCounter();
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function navigateModalImage(direction) {
+            const project = proyectos[currentModalProject];
+            currentModalImage += direction;
+
+            if (currentModalImage >= project.images.length) currentModalImage = 0;
+            if (currentModalImage < 0) currentModalImage = project.images.length - 1;
+
+            selectModalImage(currentModalImage);
+        }
+
+        function selectModalImage(index) {
+            const project = proyectos[currentModalProject];
+            currentModalImage = index;
+
+            const mainImg = document.getElementById('modalMainImage');
+            mainImg.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainImg.src = project.images[index].src;
+                mainImg.onerror = () => { mainImg.src = project.images[index].fallback; };
+                mainImg.style.opacity = '1';
+            }, 200);
+
+            const thumbs = document.querySelectorAll('.modal-thumb');
+            thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+
+            if (thumbs[index]) {
+                thumbs[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            updateModalCounter();
+        }
+
+        function updateModalCounter() {
+            const project = proyectos[currentModalProject];
+            document.getElementById('modalImageCounter').textContent = 
+                `${currentModalImage + 1} / ${project.images.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('projectModal');
+            
+            if (modal.classList.contains('show')) {
+                if (e.key === 'Escape') closeProjectModal();
+                if (e.key === 'ArrowLeft') navigateModalImage(-1);
+                if (e.key === 'ArrowRight') navigateModalImage(1);
+            } else {
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'ArrowRight') changeSlide(1);
+            }
+        });
+
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('projectModal')) closeProjectModal();
+        });
+
+        const sliderContainer = document.querySelector('.slider-container');
+        sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+            clearInterval(progressInterval);
+        });
+
+        sliderContainer.addEventListener('mouseleave', () => {
+            resetAutoSlide();
+            resetProgress();
+        });
+
+        // ===== FORMULARIO =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            btn.innerHTML = '<i class="fas fa-check"></i> ¡Enviado!';
+            btn.style.background = 'var(--verde)';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        });
+
+        // ===== SCROLL ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 75, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== INICIALIZAR =====
+        document.addEventListener('DOMContentLoaded', () => {
+            initSlider();
+            startAutoSlide();
+            resetProgress();
+        });
+    </script>
+</body>
+</html>
